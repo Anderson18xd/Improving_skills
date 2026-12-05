@@ -1,0 +1,18 @@
+resource "aws_s3_bucket" "s3" {
+  bucket = "my-bucket-${var.project}-${var.environment}-2026-12"
+
+  tags = {
+    Name = "s3-${var.project}-${var.environment}"
+    Project = var.project
+    Environment = var.environment
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "this" {
+  bucket = aws_s3_bucket.s3.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
