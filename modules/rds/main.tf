@@ -5,20 +5,20 @@ resource "random_password" "password" {
 
 resource "aws_db_instance" "db" {
   allocated_storage    = 20
-  db_name              = "my-test-db-${var.project}-${var.environment}"
+  db_name              = "my_test_db_${var.project}_${var.environment}"
   engine               = "postgres"
   engine_version       = "16"
   instance_class       = "db.t3.micro"
-  username             = "nude"
+  username             = "dbadmin"
   password             = random_password.password.result
   vpc_security_group_ids = [ aws_security_group.sg_rds.id ]
   db_subnet_group_name = aws_db_subnet_group.rds_subnets.name
   skip_final_snapshot  = true
   publicly_accessible = false
   multi_az = false
-  identifier = "db-rds-postgres${var.project}-${var.environment}"
+  identifier = "db-rds-postgres-${var.project}-${var.environment}"
   tags = {
-    Name        = "rds-${var.project}-${var.environment}"
+    Name        = "rds_${var.project}-${var.environment}"
     Project     = var.project
     Environment = var.environment
   }

@@ -19,7 +19,7 @@ resource "aws_instance" "ec2" {
   instance_type = "t3.micro"
   iam_instance_profile = var.instance_profile
   subnet_id = var.subnet_id
-  security_groups = [ aws_security_group.sg_ec2.id ]
+  vpc_security_group_ids = [ aws_security_group.sg_ec2.id ]
   tags = {
     Name        = "ec2-${var.project}-${var.environment}"
     Project     = var.project

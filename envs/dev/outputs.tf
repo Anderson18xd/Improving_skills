@@ -1,5 +1,5 @@
 output "vpc_id" {
-  value = module.vpc.private-subnet_id
+  value = module.vpc.vpc_id
 }
 
 output "public-subnet_id" {
@@ -32,6 +32,10 @@ output "arn_ec2" {
 
 output "sg-ec2" {
   value = module.ec2.sg-ec2
+}
+
+output "ip_ec2" {
+  value = module.ec2.ip_ec2
 }
 
 output "rds_endpoint" {

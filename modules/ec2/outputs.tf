@@ -2,6 +2,10 @@ output "id_ec2" {
   value = aws_instance.ec2.id
 }
 
+output "ip_ec2" {
+  value = aws_instance.ec2.public_ip
+}
+
 output "arn_ec2" {
   value = aws_instance.ec2.arn
 }
