@@ -1,0 +1,11 @@
+output "id_ec2" {
+  value = aws_instance.ec2.id
+}
+
+output "arn_ec2" {
+  value = aws_instance.ec2.arn
+}
+
+output "sg-ec2" {
+  value = aws_security_group.sg_ec2.id
+}
