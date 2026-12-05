@@ -17,3 +17,7 @@ output "arn_s3" {
 output "name_s3" {
   value = module.s3.name_s3
 }
+
+output "name_instance_profile" {
+  value = module.iam.name_instance_profile
+}
