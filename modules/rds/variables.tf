@@ -16,3 +16,7 @@ variable "sg-ec2" {
 variable "name_subnet" {
   type = list(string)
 }
+
+variable "multi_az" {
+  type = bool
+}

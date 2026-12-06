@@ -9,7 +9,7 @@ resource "aws_autoscaling_group" "asg" {
   min_size = 2
   desired_capacity = 2
   max_size = 4
-  
+  health_check_type = "ELB"
 }
 
 data "aws_ami" "ubuntu" {
@@ -72,7 +72,7 @@ resource "aws_vpc_security_group_ingress_rule" "ingress_sg_ec2" {
   to_port           = 80
 }
 
-resource "aws_vpc_security_group_egress_rule" "egress_sg_alb" {
+resource "aws_vpc_security_group_egress_rule" "egress_sg_asg" {
   security_group_id = aws_security_group.ec2_sg.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1" 

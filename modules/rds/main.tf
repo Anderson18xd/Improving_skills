@@ -15,7 +15,7 @@ resource "aws_db_instance" "db" {
   db_subnet_group_name = aws_db_subnet_group.rds_subnets.name
   skip_final_snapshot  = true
   publicly_accessible = false
-  multi_az = var.environment == "staging" ? true : false
+  multi_az = var.multi_az
   identifier = "db-rds-postgres-${var.project}-${var.environment}"
   tags = {
     Name        = "rds_${var.project}-${var.environment}"

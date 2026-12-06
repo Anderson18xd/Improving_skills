@@ -1,7 +1,8 @@
-# Declare the data source
 data "aws_availability_zones" "available" {
   state = "available"
 }
+
+data "aws_region" "current" {}
 
 locals {
   cidr            = "10.1.0.0/16"
@@ -32,11 +33,11 @@ module "vpc" {
 
 resource "aws_vpc_endpoint" "s3" {
   vpc_id            = module.vpc.vpc_id
-  service_name      = "com.amazonaws.us-west-2.s3"
+  service_name      = "com.amazonaws.${data.aws_region.current.name}.s3"
   vpc_endpoint_type = "Gateway"
   route_table_ids   = module.vpc.private_route_table_ids
   tags = {
-    Name        = "voc-${var.project}-${var.environment}"
+    Name        = "vpc-${var.project}-${var.environment}"
     Project     = var.project
     Environment = var.environment
   }
