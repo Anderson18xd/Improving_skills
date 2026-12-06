@@ -14,5 +14,5 @@ variable "sg-ec2" {
   type = string
 }
 variable "name_subnet" {
-  
+  type = list(string)
 }
