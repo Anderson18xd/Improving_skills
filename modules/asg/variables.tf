@@ -7,7 +7,7 @@ variable "environment" {
 }
 
 variable "vpc_id" {
-  type = string 
+  type = string
 }
 
 variable "sg_alb" {

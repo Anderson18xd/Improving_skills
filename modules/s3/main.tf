@@ -2,8 +2,8 @@ resource "aws_s3_bucket" "s3" {
   bucket = "my-bucket-${var.project}-${var.environment}-2026-12"
 
   tags = {
-    Name = "s3-${var.project}-${var.environment}"
-    Project = var.project
+    Name        = "s3-${var.project}-${var.environment}"
+    Project     = var.project
     Environment = var.environment
   }
 }

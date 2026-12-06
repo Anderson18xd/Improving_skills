@@ -3,7 +3,7 @@ resource "aws_lb" "alb" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
-  subnets            =  var.subnet_ids 
+  subnets            = var.subnet_ids
 
   enable_deletion_protection = false
 
@@ -30,13 +30,13 @@ resource "aws_lb_target_group" "target_group" {
   protocol = "HTTP"
   health_check {
     enabled = true
-    path = "/"
+    path    = "/"
   }
-  vpc_id   = var.vpc_id
+  vpc_id = var.vpc_id
 }
 
 resource "aws_lb_target_group_attachment" "test" {
-  for_each = var.ec2_instances
+  for_each         = var.ec2_instances
   target_group_arn = aws_lb_target_group.target_group.arn
   target_id        = each.value
   port             = 80
@@ -65,6 +65,6 @@ resource "aws_vpc_security_group_ingress_rule" "ingress_sg_alb" {
 resource "aws_vpc_security_group_egress_rule" "egress_sg_alb" {
   security_group_id = aws_security_group.alb_sg.id
   cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "-1" 
+  ip_protocol       = "-1"
 }
 
