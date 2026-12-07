@@ -10,7 +10,7 @@ crash.*.log
 
 *.tfvars
 *.tfvars.json
-
+.vscode
 override.tf
 override.tf.json
 *_override.tf

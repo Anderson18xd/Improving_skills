@@ -5,11 +5,11 @@ resource "aws_autoscaling_group" "asg" {
     version = "$Latest"
   }
   vpc_zone_identifier = var.private_subnets
-  target_group_arns = var.target_group_arns
-  min_size = 2
-  desired_capacity = 2
-  max_size = 4
-  health_check_type = "ELB"
+  target_group_arns   = var.target_group_arns
+  min_size            = 2
+  desired_capacity    = 2
+  max_size            = 4
+  health_check_type   = "ELB"
 }
 
 data "aws_ami" "ubuntu" {
@@ -25,7 +25,7 @@ data "aws_ami" "ubuntu" {
     values = ["hvm"]
   }
 
-  owners = ["099720109477"] 
+  owners = ["099720109477"]
 }
 
 resource "aws_launch_template" "lt" {
@@ -65,16 +65,16 @@ resource "aws_security_group" "ec2_sg" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "ingress_sg_ec2" {
-  security_group_id = aws_security_group.ec2_sg.id
+  security_group_id            = aws_security_group.ec2_sg.id
   referenced_security_group_id = var.sg_alb
-  from_port         = 80
-  ip_protocol       = "tcp"
-  to_port           = 80
+  from_port                    = 80
+  ip_protocol                  = "tcp"
+  to_port                      = 80
 }
 
 resource "aws_vpc_security_group_egress_rule" "egress_sg_asg" {
   security_group_id = aws_security_group.ec2_sg.id
   cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "-1" 
+  ip_protocol       = "-1"
 }
 

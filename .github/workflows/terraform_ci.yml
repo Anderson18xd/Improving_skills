@@ -1,0 +1,39 @@
+name: Terraform CI (Validación y Seguridad)
+
+
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'envs/**'
+      - 'modules/**'
+
+jobs:
+  calidad-y-seguridad:
+    name: Formato, Validación y Trivy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Instalar Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Verificar formato (fmt)
+        run: terraform fmt -recursive
+
+      - name: Inicializar y Validar dev_serverless
+        working-directory: ./envs/dev_serverless
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Escaneo de seguridad (Trivy)
+        uses: aquasecurity/trivy-action@6e7b7d1fd3e4fef0c5fa8cce1229c54b2c9bd0d8 
+
+        with:
+          scan-type: 'config'
+          scan-ref: './envs/dev_serverless'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1' 
