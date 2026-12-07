@@ -1,6 +1,4 @@
 name: Terraform CI (Validación y Seguridad)
-
-
 on:
   pull_request:
     branches: [ "main" ]
