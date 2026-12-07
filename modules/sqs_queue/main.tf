@@ -1,26 +1,5 @@
-data "aws_iam_policy_document" "queue" {
-  statement {
-    effect = "Allow"
-
-    principals {
-      type        = "*"
-      identifiers = ["*"]
-    }
-
-    actions   = ["sqs:SendMessage"]
-    resources = ["arn:aws:sqs:*:*:s3-event-notification-queue"]
-
-    condition {
-      test     = "ArnEquals"
-      variable = "aws:SourceArn"
-      values   = [var.s3_arn]
-    }
-  }
-}
-
 resource "aws_sqs_queue" "queue" {
   name   = "s3-sqs-${var.project}-${var.environment}"
-  policy = data.aws_iam_policy_document.queue.json
   redrive_policy = jsonencode({
     deadLetterTargetArn = aws_sqs_queue.queue_deadletter.arn
     maxReceiveCount     = 3
@@ -33,7 +12,7 @@ resource "aws_sqs_queue" "queue" {
   visibility_timeout_seconds = 6 * var.lambda_timeout
 
   tags = {
-    Name        = "s3-${var.project}-${var.environment}"
+    Name        = "sqs-${var.project}-${var.environment}"
     Project     = var.project
     Environment = var.environment
   }
