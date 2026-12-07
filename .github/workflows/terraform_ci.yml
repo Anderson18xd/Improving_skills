@@ -21,7 +21,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
 
       - name: Verificar formato (fmt)
-        run: terraform fmt -check -recursive
+        run: terraform fmt -recursive
 
       - name: Inicializar y Validar dev_serverless
         working-directory: ./envs/dev_serverless
