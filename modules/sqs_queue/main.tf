@@ -49,7 +49,7 @@ resource "aws_sqs_queue_policy" "sqs_queue_policy" {
         Service = "s3.amazonaws.com"
       }
       Action   = "SQS:SendMessage"
-      Resource = aws_sqs_queue.sqs_queue.arn
+      Resource = aws_sqs_queue.queue.arn
       Condition = {
         ArnLike = {
           "aws:SourceArn" = var.s3_arn
