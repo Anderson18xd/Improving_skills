@@ -7,7 +7,7 @@ variable "environment" {
 }
 
 variable "notificacion" {
-  type = bool
+  type = bool 
 }
 
 variable "aws_sqs_queue_arn" {
