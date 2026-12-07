@@ -33,7 +33,7 @@ resource "aws_sqs_queue" "queue" {
   visibility_timeout_seconds = 6 * var.lambda_timeout
 
   tags = {
-    Name        = "s3-${var.project}-${var.environment}"
+    Name        = "sqs-${var.project}-${var.environment}"
     Project     = var.project
     Environment = var.environment
   }

@@ -58,4 +58,9 @@ resource "aws_kms_key" "kms" {
       }
     ]
   })
+  tags = {
+    Name        = "kms-${var.project}-${var.environment}"
+    Project     = var.project
+    Environment = var.environment
+  }
 }
