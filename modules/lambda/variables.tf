@@ -25,3 +25,7 @@ variable "dynamodb_name" {
 variable "sns_topic_arn" {
   type = string
 }
+
+variable "arn_kms" {
+  type = string
+}

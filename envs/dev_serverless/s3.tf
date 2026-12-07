@@ -6,4 +6,4 @@ module "s3" {
   aws_sqs_queue_arn = module.aws_sqs_queue.aws_sqs_queue_arn
   encrypt           = true
   arn_kms           = module.kms.arn_kms
-}
+  }

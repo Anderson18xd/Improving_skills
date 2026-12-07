@@ -54,6 +54,16 @@ data "aws_iam_policy_document" "lambda_least_privilege" {
     ]
     resources = [var.sns_topic_arn]
   }
+
+  statement {
+    sid    = "KMSDecryptGenerateDataKey"
+    effect = "Allow"
+    actions = [
+      "kms:GenerateDataKey",
+      "kms:Decrypt"
+    ]
+    resources = [var.arn_kms]
+  }
 }
 
 resource "aws_iam_role_policy" "lambda_permissions" {
