@@ -16,3 +16,14 @@ resource "aws_s3_bucket_public_access_block" "this" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
+
+
+resource "aws_s3_bucket_notification" "bucket_notification" {
+  count  = var.notificacion ? 1 : 0
+  bucket = aws_s3_bucket.s3.id
+
+  queue {
+    queue_arn = var.aws_sqs_queue_arn
+    events    = ["s3:ObjectCreated:*"]
+  }
+}

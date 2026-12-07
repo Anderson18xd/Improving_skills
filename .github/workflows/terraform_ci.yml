@@ -28,6 +28,7 @@ jobs:
         run: |
           terraform init -backend=false
           terraform validate
+          terraform plan
 
       - name: Escaneo de seguridad (Trivy)
         uses: aquasecurity/trivy-action@6e7b7d1fd3e4fef0c5fa8cce1229c54b2c9bd0d8 
