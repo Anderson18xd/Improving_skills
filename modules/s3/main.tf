@@ -1,10 +1,22 @@
 resource "aws_s3_bucket" "s3" {
   bucket = "my-bucket-${var.project}-${var.environment}-2026-12"
-
+  
   tags = {
     Name        = "s3-${var.project}-${var.environment}"
     Project     = var.project
     Environment = var.environment
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "encrypt" {
+  count = var.encrypt ? 1 : 0
+  bucket = aws_s3_bucket.s3.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = var.arn_kms
+      sse_algorithm     = "aws:kms"
+    }
   }
 }
 

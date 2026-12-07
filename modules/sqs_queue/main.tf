@@ -25,11 +25,13 @@ resource "aws_sqs_queue" "queue" {
     deadLetterTargetArn = aws_sqs_queue.queue_deadletter.arn
     maxReceiveCount     = 3
   })
+  sqs_managed_sse_enabled = true
   delay_seconds              = 90
   max_message_size           = 2048
   message_retention_seconds  = 86400
   receive_wait_time_seconds  = 10
   visibility_timeout_seconds = 6 * var.lambda_timeout
+
   tags = {
     Name        = "s3-${var.project}-${var.environment}"
     Project     = var.project
@@ -61,6 +63,7 @@ resource "aws_sqs_queue_policy" "sqs_queue_policy" {
 
 resource "aws_sqs_queue" "queue_deadletter" {
   name = "deadletter-sqs-${var.project}-${var.environment}"
+  sqs_managed_sse_enabled = true
 }
 
 resource "aws_sqs_queue_redrive_allow_policy" "terraform_queue_redrive_allow_policy" {

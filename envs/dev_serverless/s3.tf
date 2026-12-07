@@ -4,4 +4,6 @@ module "s3" {
   environment       = var.environment
   notificacion      = true
   aws_sqs_queue_arn = module.aws_sqs_queue.aws_sqs_queue_arn
+  encrypt           = true
+  arn_kms           = module.kms
 }
