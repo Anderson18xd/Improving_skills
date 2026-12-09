@@ -26,6 +26,9 @@ jobs:
       - name: Verificar formato (fmt)
         run: terraform fmt -recursive
         
+      - name: Debug OIDC
+        run: echo "Repo exacto -> ${{ github.repository }}"
+        
       - name: Autenticar en AWS con OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
