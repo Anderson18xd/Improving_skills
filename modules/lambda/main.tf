@@ -47,7 +47,11 @@ data "aws_iam_policy_document" "lambda_least_privilege" {
   statement {
     sid       = "SNSPublish"
     effect    = "Allow"
-    actions   = ["sns:Publish"]
+    actions   = [
+      "sns:Publish",
+      "kms:GenerateDataKey",
+      "kms:Decrypt"
+    ]
     resources = [var.sns_topic_arn]
   }
 
