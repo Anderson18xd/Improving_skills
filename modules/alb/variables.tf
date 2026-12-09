@@ -14,6 +14,11 @@ variable "subnet_ids" {
 variable "ec2_instances" {
   type = set(string)
 }
+
 variable "vpc_id" {
   type = string
+}
+
+variable "is_ecr" {
+  type = bool
 }
