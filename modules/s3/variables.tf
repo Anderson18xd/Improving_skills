@@ -7,6 +7,7 @@ variable "environment" {
 }
 
 variable "notificacion" {
+  default = false
   type = bool
 }
 
@@ -16,6 +17,7 @@ variable "aws_sqs_queue_arn" {
 }
 
 variable "encrypt" {
+  default = false
   type = bool
 }
 
