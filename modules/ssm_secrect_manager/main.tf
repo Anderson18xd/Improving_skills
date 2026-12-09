@@ -20,4 +20,7 @@ resource "aws_secretsmanager_secret" "secret" {
   }
 }
 
+data "aws_secretsmanager_secret_version" "version_actual" {
+  secret_id = aws_secretsmanager_secret.secret.id
+}
 
