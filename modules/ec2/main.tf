@@ -17,7 +17,7 @@ data "aws_ami" "ubuntu" {
 resource "aws_instance" "ec2" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = "t3.micro"
-  iam_instance_profile   = var.instance_profile
+  iam_instance_profile   = var.with_cloudfront ? false : var.instance_profile
   subnet_id              = var.subnet_id
   vpc_security_group_ids = [aws_security_group.sg_ec2.id]
   tags = {

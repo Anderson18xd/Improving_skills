@@ -28,6 +28,7 @@ resource "aws_lb_target_group" "target_group" {
   name     = "lb-tg-${var.project}-${var.environment}"
   port     = 80
   protocol = "HTTP"
+  target_type = var.is_ecr ? "ip" : false
   health_check {
     enabled = true
     path    = "/"

@@ -11,9 +11,14 @@ variable "subnet_id" {
 }
 
 variable "instance_profile" {
+  default = ""
   type = string
 }
 
 variable "vpc_id" {
   type = string
+}
+
+variable "with_cloudfront" {
+  type = bool
 }
