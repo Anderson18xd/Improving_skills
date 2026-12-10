@@ -46,5 +46,6 @@ jobs:
           TF_VAR_environment: dev
           TF_VAR_project: pruebas
         run: |
-          terraform init -input=false
-          terraform plan -input=false -no-color
+          terraform init
+          terraform validate
+          terraform plan 
