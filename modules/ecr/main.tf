@@ -1,7 +1,6 @@
 resource "aws_ecr_repository" "ecr" {
   name                 = "ecr-${var.project}-${var.environment}"
-  image_tag_mutability = "MUTABLE"
-
+  image_tag_mutability = "INMUTABLE"
   image_scanning_configuration {
     scan_on_push = true
   }
