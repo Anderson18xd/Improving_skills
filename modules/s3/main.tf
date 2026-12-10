@@ -9,7 +9,6 @@ resource "aws_s3_bucket" "s3" {
 }
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "encrypt" {
-  count = var.encrypt ? 1 : 0
   bucket = aws_s3_bucket.s3.id
 
   rule {
