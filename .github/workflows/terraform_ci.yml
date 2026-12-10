@@ -36,12 +36,12 @@ jobs:
 
         with:
           scan-type: 'config'
-          scan-ref: './envs/dev_serverless'
+          scan-ref: './envs/prod_containers'
           severity: 'CRITICAL,HIGH'
           exit-code: '1' 
 
       - name: Terraform Init y Plan (dev_serverless)
-        working-directory: ./envs/dev_serverless
+        working-directory: ./envs/prod_containers
         env:
           TF_VAR_environment: dev
           TF_VAR_project: pruebas
