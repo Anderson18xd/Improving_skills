@@ -32,13 +32,12 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: us-east-1 # Cambia esto si usas otra región
+          aws-region: us-east-1 
 
       - name: Terraform Init y Apply (dev_serverless)
         working-directory: ./envs/dev_serverless
         env:
           TF_VAR_environment: dev
-          # Si agregaste más TF_VAR_ en tu CI, pon las mismas aquí
         run: |
           terraform init -input=false
           terraform apply -input=false -auto-approve -no-color
