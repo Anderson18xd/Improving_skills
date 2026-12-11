@@ -38,9 +38,8 @@ resource "aws_lb_target_group" "target_group" {
 }
 
 resource "aws_lb_target_group_attachment" "test" {
-  for_each         = var.ec2_instances
   target_group_arn = aws_lb_target_group.target_group.arn
-  target_id        = each.value
+  target_id        = var.ec2_instances
   port             = 80
 }
 

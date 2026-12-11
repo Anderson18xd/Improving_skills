@@ -12,7 +12,7 @@ variable "subnet_ids" {
 }
 
 variable "ec2_instances" {
-  type = set(string)
+  type = string
 }
 
 variable "vpc_id" {
