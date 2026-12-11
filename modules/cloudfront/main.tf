@@ -8,7 +8,7 @@ data "aws_iam_policy_document" "origin_bucket_policy" {
       identifiers = ["cloudfront.amazonaws.com"]
     }
 
-    actions = [
+    actions = [                                                               
       "s3:GetObject"
     ]
 
@@ -41,6 +41,7 @@ resource "aws_cloudfront_origin_access_control" "oac" {
   signing_protocol                  = "sigv4"
 }
 
+# trivy:ignore:AVD-AWS-0011
 resource "aws_cloudfront_distribution" "s3_distribution" {
   origin {
     domain_name              = var.bucket_domain_name

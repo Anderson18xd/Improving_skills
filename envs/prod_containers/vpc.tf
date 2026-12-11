@@ -6,7 +6,7 @@ locals {
 }
 
 module "vpc" {
-  source   = "terraform-aws-modules/vpc/aws"
+  source = "terraform-aws-modules/vpc/aws"
 
   name = "vpc-${var.project}-${var.environment}"
   cidr = local.cidr

@@ -3,5 +3,4 @@ module "s3" {
   project      = var.project
   environment  = var.environment
   notificacion = false
-  encrypt      = false
 }

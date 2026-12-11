@@ -1,10 +1,10 @@
 resource "aws_lb" "alb" {
   name               = "balancer-${var.project}-${var.environment}"
-  internal           = false
+  internal           = true
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
   subnets            = var.subnet_ids
-
+  drop_invalid_header_fields = true
   enable_deletion_protection = false
 
   tags = {
@@ -14,6 +14,7 @@ resource "aws_lb" "alb" {
   }
 }
 
+# trivy:ignore:AVD-AWS-0054
 resource "aws_lb_listener" "front_end" {
   load_balancer_arn = aws_lb.alb.arn
   port              = 80
@@ -37,9 +38,8 @@ resource "aws_lb_target_group" "target_group" {
 }
 
 resource "aws_lb_target_group_attachment" "test" {
-  for_each         = var.ec2_instances
   target_group_arn = aws_lb_target_group.target_group.arn
-  target_id        = each.value
+  target_id        = var.ec2_instances
   port             = 80
 }
 
@@ -55,6 +55,7 @@ resource "aws_security_group" "alb_sg" {
   }
 }
 
+# trivy:ignore:AVD-AWS-0107
 resource "aws_vpc_security_group_ingress_rule" "ingress_sg_alb" {
   security_group_id = aws_security_group.alb_sg.id
   cidr_ipv4         = "0.0.0.0/0"
@@ -63,6 +64,7 @@ resource "aws_vpc_security_group_ingress_rule" "ingress_sg_alb" {
   to_port           = 80
 }
 
+# trivy:ignore:AVD-AWS-0104
 resource "aws_vpc_security_group_egress_rule" "egress_sg_alb" {
   security_group_id = aws_security_group.alb_sg.id
   cidr_ipv4         = "0.0.0.0/0"

@@ -16,12 +16,7 @@ variable "aws_sqs_queue_arn" {
   type    = string
 }
 
-variable "encrypt" {
-  default = false
-  type = bool
-}
-
 variable "arn_kms" {
-  default = ""
+  default = "AES256"
   type = string
 }
