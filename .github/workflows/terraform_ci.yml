@@ -43,8 +43,8 @@ jobs:
       - name: Terraform Init, Validate y Plan
         working-directory: ./envs/prod_containers
         env:
-          TF_VAR_environment: dev
-          TF_VAR_project: pruebas2 
+          TF_VAR_environment: prod
+          TF_VAR_project: pruebas4
         run: |
           terraform init -input=false
           terraform validate
