@@ -10,6 +10,7 @@ on:
 permissions:
   id-token: write
   contents: read
+  pull-requests: write # <-- Permiso necesario para que el bot comente en el PR
 
 jobs:
   ci-terraform:
@@ -40,12 +41,41 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
 
-      - name: Terraform Init, Validate y Plan
+      - name: Terraform Init y Validate
         working-directory: ./envs/prod_containers
-        env:
-          TF_VAR_environment: prod
-          TF_VAR_project: pruebas4
         run: |
           terraform init -input=false
           terraform validate
-          terraform plan -input=false -no-color
+
+      - name: Terraform Plan
+        id: plan
+        working-directory: ./envs/prod_containers
+        continue-on-error: true
+        env:
+          TF_VAR_environment: dev
+          TF_VAR_project: pruebas2
+        run: terraform plan -input=false -no-color
+
+      - name: Comentar resultado del Plan en el PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const output = `#### Terraform Plan 📖 \`${{ steps.plan.outcome }}\`
+            <details><summary>Ver detalle del Plan</summary>
+
+            \`\`\`terraform
+            ${{ steps.plan.outputs.stdout }}
+            \`\`\`
+
+            </details>`;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: output
+            });
+
+      - name: Fallar el CI si el Plan falló
+        if: steps.plan.outcome == 'failure'
+        run: exit 1

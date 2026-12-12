@@ -10,14 +10,6 @@ variable "url_ecr" {
   type = string
 }
 
-variable "secretmanager_secret" {
-  type = string
-}
-
-variable "ssm_value" {
-  type = string
-}
-
 variable "arn_ssm" {
   type = string
 }

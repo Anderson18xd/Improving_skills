@@ -18,7 +18,7 @@ resource "aws_ecs_cluster" "ecs" {
   }
 
   tags = {
-    Name        = "ecs-${var.project}-${var.environment}"
+    Name        = "cluster-${var.project}-${var.environment}"
     Project     = var.project
     Environment = var.environment
   }
@@ -50,7 +50,7 @@ resource "aws_security_group" "sg_ecs" {
   vpc_id      = var.vpc_id
 
   tags = {
-    Name        = "ecs-${var.project}-${var.environment}"
+    Name        = "ecs-sg-${var.project}-${var.environment}"
     Project     = var.project
     Environment = var.environment
   }
@@ -83,7 +83,7 @@ resource "aws_ecs_task_definition" "ecs" {
   container_definitions = jsonencode([
     {
       name      = "app"
-      image     = var.url_ecr
+      image     = "${var.url_ecr}:lastest"
       cpu       = 1024
       memory    = 2048
       essential = true
@@ -97,11 +97,11 @@ resource "aws_ecs_task_definition" "ecs" {
       secrets = [
         {
           name      = "APP_SECRET"
-          valueFrom = var.arn_sec_man
+          valueFrom = var.arn_ssm
         },
         {
           name      = "APP_ENV"
-          valueFrom = var.arn_ssm
+          valueFrom = var.arn_sec_man
         }
       ]
       logConfiguration = {

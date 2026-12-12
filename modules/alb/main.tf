@@ -1,5 +1,5 @@
 resource "aws_lb" "alb" {
-  name               = "balancer-${var.project}-${var.environment}"
+  name               = "alb-${var.project}-${var.environment}"
   internal           = true
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
