@@ -37,7 +37,8 @@ jobs:
       - name: Terraform Init y Apply (dev_serverless)
         working-directory: ./envs/dev_serverless
         env:
-          TF_VAR_environment: dev
+          TF_VAR_project: Practica4
+          TF_VAR_environment: prod
         run: |
           terraform init -input=false
           terraform apply -input=false -auto-approve -no-color

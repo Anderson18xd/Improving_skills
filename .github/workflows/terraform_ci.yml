@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [ "main" ]
     paths:
-      - 'envs/**'
+      - 'envs/prod_containers/**'
       - 'modules/**'
 
 permissions:
@@ -12,40 +12,40 @@ permissions:
   contents: read
 
 jobs:
-  calidad-y-plan:
-    name: Formato, Trivy y Terraform Plan
+  ci-terraform:
+    name: Calidad, Seguridad y Plan (prod_containers)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
-        
+
       - name: Instalar Terraform
         uses: hashicorp/setup-terraform@v3
 
       - name: Verificar formato (fmt)
-        run: terraform fmt -recursive
+        run: terraform fmt -check -recursive
+
+      - name: Escaneo de seguridad (Trivy)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: 'config'
+          scan-ref: './envs/prod_containers'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
 
       - name: Autenticar en AWS con OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: us-east-1 
-      - name: Escaneo de seguridad (Trivy)
-        uses: aquasecurity/trivy-action@6e7b7d1fd3e4fef0c5fa8cce1229c54b2c9bd0d8 
+          aws-region: us-east-1
 
-        with:
-          scan-type: 'config'
-          scan-ref: './envs/prod_containers'
-          severity: 'CRITICAL,HIGH'
-          exit-code: '1' 
-
-      - name: Terraform Init y Plan (dev_serverless)
+      - name: Terraform Init, Validate y Plan
         working-directory: ./envs/prod_containers
         env:
           TF_VAR_environment: dev
-          TF_VAR_project: pruebas
+          TF_VAR_project: pruebas2 
         run: |
-          terraform init
+          terraform init -input=false
           terraform validate
-          terraform plan 
+          terraform plan -input=false -no-color
