@@ -8,5 +8,5 @@ variable "environment" {
 
 variable "cloudfront_arn" {
   default = ""
-  type = string
+  type    = string
 }

@@ -8,10 +8,10 @@ variable "environment" {
 
 variable "arn_kms" {
   default = ""
-  type = string
+  type    = string
 }
 
 variable "email" {
   default = ""
-  type = string
+  type    = string
 }
