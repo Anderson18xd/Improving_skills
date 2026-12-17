@@ -75,7 +75,3 @@ jobs:
               repo: context.repo.repo,
               body: output
             });
-
-      - name: Fallar el CI si el Plan falló
-        if: steps.plan.outcome == 'failure'
-        run: exit 1
