@@ -30,7 +30,7 @@ resource "aws_lb_target_group" "target_group" {
   name        = "lb-tg-${var.project}-${var.environment}"
   port        = 80
   protocol    = "HTTP"
-  target_type = var.is_ecr ? "ip" : false
+  target_type = var.is_ecr ? "ip" : "instance"
   health_check {
     enabled = true
     path    = "/"
@@ -39,6 +39,7 @@ resource "aws_lb_target_group" "target_group" {
 }
 
 resource "aws_lb_target_group_attachment" "test" {
+  count            = var.is_ecr ? 0 : 1
   target_group_arn = aws_lb_target_group.target_group.arn
   target_id        = var.ec2_instances
   port             = 80
