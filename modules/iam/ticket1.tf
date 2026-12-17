@@ -17,7 +17,7 @@ data "aws_iam_policy_document" "trust" {
 }
 
 resource "aws_iam_role" "rol_ec2" {
-  name = "role-lambda-processor"
+  name               = "role-lambda-processor"
   assume_role_policy = data.aws_iam_policy_document.trust.json
 
   tags = {
@@ -25,7 +25,7 @@ resource "aws_iam_role" "rol_ec2" {
   }
 }
 
-resource "aws_iam_role_policy_attachment" "attach" {   
+resource "aws_iam_role_policy_attachment" "attach" {
   role       = aws_iam_role.rol_ec2.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
 }
@@ -40,8 +40,8 @@ data "aws_iam_policy_document" "policy" {
     actions = [
       "ssm:GetParameter",
     ]
-    effect = "Allow"
-    resources = [ "arn:aws:ssm:us-east-1:123456789012:parameter/app/prod/*" ]
+    effect    = "Allow"
+    resources = ["arn:aws:ssm:us-east-1:123456789012:parameter/app/prod/*"]
   }
   statement {
 
@@ -51,12 +51,12 @@ data "aws_iam_policy_document" "policy" {
       "s3:PutObject",
       "s3:GetObject"
     ]
-    effect = "Allow"
-    resources = [ "arn:aws:s3:::mi-bucket-reportes/*" ]
+    effect    = "Allow"
+    resources = ["arn:aws:s3:::mi-bucket-reportes/*"]
   }
 }
 
 resource "aws_iam_role_policy" "policy" {
-  role = aws_iam_role.rol_ec2.name
+  role   = aws_iam_role.rol_ec2.name
   policy = data.aws_iam_policy_document.policy.json
 }

@@ -4,48 +4,76 @@ on:
   pull_request:
     branches: [ "main" ]
     paths:
-      - 'envs/**'
+      - 'envs/prod_containers/**'
       - 'modules/**'
 
 permissions:
   id-token: write
   contents: read
+  pull-requests: write # <-- Permiso necesario para que el bot comente en el PR
 
 jobs:
-  calidad-y-plan:
-    name: Formato, Trivy y Terraform Plan
+  ci-terraform:
+    name: Calidad, Seguridad y Plan (prod_containers)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
-        
+
       - name: Instalar Terraform
         uses: hashicorp/setup-terraform@v3
 
       - name: Verificar formato (fmt)
-        run: terraform fmt -recursive
+        run: terraform fmt -check -recursive
+
+      - name: Escaneo de seguridad (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'config'
+          scan-ref: './envs/prod_containers'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
 
       - name: Autenticar en AWS con OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: us-east-1 
-      - name: Escaneo de seguridad (Trivy)
-        uses: aquasecurity/trivy-action@6e7b7d1fd3e4fef0c5fa8cce1229c54b2c9bd0d8 
+          aws-region: us-east-1
 
-        with:
-          scan-type: 'config'
-          scan-ref: './envs/prod_containers'
-          severity: 'CRITICAL,HIGH'
-          exit-code: '1' 
-
-      - name: Terraform Init y Plan (dev_serverless)
+      - name: Terraform Init y Validate
         working-directory: ./envs/prod_containers
+        run: |
+          terraform init -input=false
+          terraform validate
+
+      - name: Terraform Plan
+        id: plan
+        working-directory: ./envs/prod_containers
+        continue-on-error: true
         env:
           TF_VAR_environment: dev
-          TF_VAR_project: pruebas
-        run: |
-          terraform init
-          terraform validate
-          terraform plan 
+          TF_VAR_project: pruebas2
+          TF_VAR_APP_ENV: prod 
+          TF_VAR_db_password: 12345678
+        run: terraform plan -input=false -no-color
+
+      - name: Comentar resultado del Plan en el PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const output = `#### Terraform Plan 📖 \`${{ steps.plan.outcome }}\`
+            <details><summary>Ver detalle del Plan</summary>
+
+            \`\`\`terraform
+            ${{ steps.plan.outputs.stdout }}
+            \`\`\`
+
+            </details>`;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: output
+            });

@@ -13,3 +13,7 @@ output "arn_ec2" {
 output "sg-ec2" {
   value = aws_security_group.sg_ec2.id
 }
+
+output "ip-ec2" {
+  value = aws_instance.ec2.private_ip
+}

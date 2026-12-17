@@ -12,7 +12,7 @@ variable "subnet_id" {
 
 variable "instance_profile" {
   default = ""
-  type = string
+  type    = string
 }
 
 variable "vpc_id" {

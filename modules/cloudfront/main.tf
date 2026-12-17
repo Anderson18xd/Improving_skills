@@ -1,6 +1,6 @@
 data "aws_iam_policy_document" "origin_bucket_policy" {
   statement {
-    sid    = "AllowCloudFrontServicePrincipalReadWrite"
+    sid    = "AllowCloudFrontServicePrincipalReadOnly"
     effect = "Allow"
 
     principals {
@@ -8,7 +8,7 @@ data "aws_iam_policy_document" "origin_bucket_policy" {
       identifiers = ["cloudfront.amazonaws.com"]
     }
 
-    actions = [                                                               
+    actions = [
       "s3:GetObject"
     ]
 
@@ -98,8 +98,8 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
 
   restrictions {
     geo_restriction {
-      restriction_type = "whitelist"
-      locations        = ["none"]
+      restriction_type = "none"
+      locations        = []
     }
   }
 

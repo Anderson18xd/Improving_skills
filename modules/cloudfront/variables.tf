@@ -15,7 +15,7 @@ variable "bucket_bucket" {
 }
 
 variable "bucket_id" {
-  type =  string
+  type = string
 }
 
 variable "bucket_domain_name" {

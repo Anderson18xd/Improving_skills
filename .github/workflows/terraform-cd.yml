@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main" ]
     paths:
-      - 'envs/dev_serverless/**'
+      - 'envs/prod_containers/**'
       - 'modules/**'
   workflow_dispatch:
 
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   desplegar-aws:
-    name: Terraform Apply (dev_serverless)
+    name: Terraform Apply (prod_containers)
     runs-on: ubuntu-latest
 
     steps:
@@ -34,10 +34,13 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1 
 
-      - name: Terraform Init y Apply (dev_serverless)
-        working-directory: ./envs/dev_serverless
+      - name: Terraform Init y Apply (prod_containers)
+        working-directory: ./envs/prod_containers
         env:
-          TF_VAR_environment: dev
+          TF_VAR_project: practica4
+          TF_VAR_environment: prod
+          TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
+          TF_VAR_APP_ENV: prod
         run: |
           terraform init -input=false
           terraform apply -input=false -auto-approve -no-color

@@ -1,5 +1,5 @@
 resource "aws_ssm_parameter" "secret" {
-  name        = "/app/prod/env"
+  name        = "/${var.project}/${var.environment}"
   description = "Configuracion de la app"
   type        = "String"
   value       = var.conf_app_variable
@@ -12,7 +12,8 @@ resource "aws_ssm_parameter" "secret" {
 }
 
 resource "aws_secretsmanager_secret" "secret" {
-  name = "password-${var.project}-${var.environment}"
+  name                    = "password-${var.project}-${var.environment}"
+  recovery_window_in_days = 0
   tags = {
     Name        = "secretmanager-password-${var.project}-${var.environment}"
     Project     = var.project
@@ -20,7 +21,7 @@ resource "aws_secretsmanager_secret" "secret" {
   }
 }
 
-data "aws_secretsmanager_secret_version" "version_actual" {
-  secret_id = aws_secretsmanager_secret.secret.id
+resource "aws_secretsmanager_secret_version" "value" {
+  secret_id     = aws_secretsmanager_secret.secret.id
+  secret_string = var.db_password
 }
-
