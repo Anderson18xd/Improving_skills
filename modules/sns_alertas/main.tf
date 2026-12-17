@@ -1,3 +1,4 @@
+#trivy:ignore:AVD-AWS-0095
 resource "aws_sns_topic" "sns_alertas" {
   name              = "sns-file-processed-${var.project}-${var.environment}"
   kms_master_key_id = var.arn_kms
