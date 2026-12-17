@@ -8,7 +8,7 @@ variable "environment" {
 
 variable "notificacion" {
   default = false
-  type = bool
+  type    = bool
 }
 
 variable "aws_sqs_queue_arn" {
@@ -18,5 +18,5 @@ variable "aws_sqs_queue_arn" {
 
 variable "arn_kms" {
   default = "AES256"
-  type = string
+  type    = string
 }

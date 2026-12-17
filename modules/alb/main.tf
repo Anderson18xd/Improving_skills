@@ -1,9 +1,9 @@
 resource "aws_lb" "alb" {
-  name               = "alb-${var.project}-${var.environment}"
-  internal           = false
-  load_balancer_type = "application"
-  security_groups    = [aws_security_group.alb_sg.id]
-  subnets            = var.subnet_ids
+  name                       = "alb-${var.project}-${var.environment}"
+  internal                   = false
+  load_balancer_type         = "application"
+  security_groups            = [aws_security_group.alb_sg.id]
+  subnets                    = var.subnet_ids
   drop_invalid_header_fields = true
   enable_deletion_protection = false
 
@@ -26,9 +26,9 @@ resource "aws_lb_listener" "front_end" {
 }
 
 resource "aws_lb_target_group" "target_group" {
-  name     = "lb-tg-${var.project}-${var.environment}"
-  port     = 80
-  protocol = "HTTP"
+  name        = "lb-tg-${var.project}-${var.environment}"
+  port        = 80
+  protocol    = "HTTP"
   target_type = var.is_ecr ? "ip" : false
   health_check {
     enabled = true

@@ -1,10 +1,10 @@
 resource "aws_sqs_queue" "queue" {
-  name   = "s3-sqs-${var.project}-${var.environment}"
+  name = "s3-sqs-${var.project}-${var.environment}"
   redrive_policy = jsonencode({
     deadLetterTargetArn = aws_sqs_queue.queue_deadletter.arn
     maxReceiveCount     = 3
   })
-  sqs_managed_sse_enabled = true
+  sqs_managed_sse_enabled    = true
   delay_seconds              = 90
   max_message_size           = 2048
   message_retention_seconds  = 86400
@@ -41,7 +41,7 @@ resource "aws_sqs_queue_policy" "sqs_queue_policy" {
 }
 
 resource "aws_sqs_queue" "queue_deadletter" {
-  name = "deadletter-sqs-${var.project}-${var.environment}"
+  name                    = "deadletter-sqs-${var.project}-${var.environment}"
   sqs_managed_sse_enabled = true
 }
 

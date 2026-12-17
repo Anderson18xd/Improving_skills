@@ -5,4 +5,4 @@ module "s3" {
   notificacion      = true
   aws_sqs_queue_arn = module.aws_sqs_queue.aws_sqs_queue_arn
   arn_kms           = module.kms.arn_kms
-  }
+}
