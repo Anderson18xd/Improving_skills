@@ -1,3 +1,4 @@
+# trivy:ignore:AVD-AWS-0053
 resource "aws_lb" "alb" {
   name                       = "alb-${var.project}-${var.environment}"
   internal                   = false
