@@ -13,6 +13,7 @@ resource "aws_ssm_parameter" "secret" {
 
 resource "aws_secretsmanager_secret" "secret" {
   name = "password-${var.project}-${var.environment}"
+  recovery_window_in_days = 0 
   tags = {
     Name        = "secretmanager-password-${var.project}-${var.environment}"
     Project     = var.project

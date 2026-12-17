@@ -83,7 +83,7 @@ resource "aws_ecs_task_definition" "ecs" {
   container_definitions = jsonencode([
     {
       name      = "app"
-      image     = "${var.url_ecr}:lastest"
+      image     = "${var.url_ecr}:latest"
       cpu       = 1024
       memory    = 2048
       essential = true
