@@ -4,7 +4,7 @@ resource "aws_kms_key" "kms" {
   description             = "KMS key of ${var.project} env: ${var.environment}"
   enable_key_rotation     = true
   deletion_window_in_days = 20
-  policy = data.aws_iam_policy_document.kms_policy.json
+  policy                  = data.aws_iam_policy_document.kms_policy.json
 }
 
 data "aws_iam_policy_document" "kms_policy" {
@@ -35,9 +35,9 @@ data "aws_iam_policy_document" "kms_policy" {
       "*",
     ]
     condition {
-      test = "StringEquals"
+      test     = "StringEquals"
       variable = "AWS:SourceArn"
-      values = [ var.cloudfront_arn ]
+      values   = [var.cloudfront_arn]
     }
   }
 }
