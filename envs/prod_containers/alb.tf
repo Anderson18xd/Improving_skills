@@ -4,6 +4,6 @@ module "alb" {
   environment   = var.environment
   subnet_ids    = module.vpc.public_subnets
   vpc_id        = module.vpc.vpc_id
-  ec2_instances = module.ec2.id_ec2
+  ec2_instances = module.ec2.ip-ec2
   is_ecr        = true
 }
