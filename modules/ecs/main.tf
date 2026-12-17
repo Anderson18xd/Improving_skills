@@ -97,11 +97,11 @@ resource "aws_ecs_task_definition" "ecs" {
       secrets = [
         {
           name      = "APP_SECRET"
-          valueFrom = var.arn_ssm
+          valueFrom = var.arn_sec_man
         },
         {
           name      = "APP_ENV"
-          valueFrom = var.arn_sec_man
+          valueFrom = var.arn_ssm
         }
       ]
       logConfiguration = {
