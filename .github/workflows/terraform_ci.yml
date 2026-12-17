@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [ "main" ]
     paths:
-      - 'envs/prod_containers/**'
+      - 'envs/platform_ops/**'
       - 'modules/**'
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   ci-terraform:
-    name: Calidad, Seguridad y Plan (prod_containers)
+    name: Calidad, Seguridad y Plan (platform_ops)
     runs-on: ubuntu-latest
 
     steps:
@@ -31,7 +31,7 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'config'
-          scan-ref: './envs/prod_containers'
+          scan-ref: './envs/platform_ops'
           severity: 'CRITICAL,HIGH'
           exit-code: '1'
 
@@ -42,14 +42,14 @@ jobs:
           aws-region: us-east-1
 
       - name: Terraform Init y Validate
-        working-directory: ./envs/prod_containers
+        working-directory: ./envs/platform_ops
         run: |
           terraform init -input=false
           terraform validate
 
       - name: Terraform Plan
         id: plan
-        working-directory: ./envs/prod_containers
+        working-directory: ./envs/platform_ops
         continue-on-error: true
         env:
           TF_VAR_environment: dev

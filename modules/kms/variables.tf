@@ -7,5 +7,6 @@ variable "environment" {
 }
 
 variable "cloudfront_arn" {
-  type = string
+  default = ""
+  type    = string
 }
