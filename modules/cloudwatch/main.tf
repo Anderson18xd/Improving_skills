@@ -9,7 +9,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu" {
   threshold           = 80
   alarm_description   = "This metric monitors ecs cpu utilization"
   alarm_actions       = [var.sns_arn]
-  dimensions = { ClusterName = var.cluster_name, ServiceName = var.service_name }
+  dimensions          = { ClusterName = var.cluster_name, ServiceName = var.service_name }
 }
 
 resource "aws_cloudwatch_metric_alarm" "http" {
