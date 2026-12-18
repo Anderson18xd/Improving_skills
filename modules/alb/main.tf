@@ -38,13 +38,6 @@ resource "aws_lb_target_group" "target_group" {
   vpc_id = var.vpc_id
 }
 
-resource "aws_lb_target_group_attachment" "test" {
-  count            = var.is_ecr ? 0 : 1
-  target_group_arn = aws_lb_target_group.target_group.arn
-  target_id        = var.ec2_instances
-  port             = 80
-}
-
 resource "aws_security_group" "alb_sg" {
   name        = "allow-http-${var.project}-${var.environment}"
   description = "Allow http traffic"
