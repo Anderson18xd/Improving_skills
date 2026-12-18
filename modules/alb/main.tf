@@ -27,10 +27,13 @@ resource "aws_lb_listener" "front_end" {
 }
 
 resource "aws_lb_target_group" "target_group" {
-  name        = "lb-tg-${var.project}-${var.environment}"
+  name        = "lb--${var.project}-${var.environment}"
   port        = 80
   protocol    = "HTTP"
   target_type = var.is_ecr ? "ip" : "instance"
+  lifecycle {
+    create_before_destroy = true
+  }
   health_check {
     enabled = true
     path    = "/"
